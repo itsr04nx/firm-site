@@ -1168,9 +1168,10 @@ button { font: inherit; color: inherit; }
 .seat-grid {
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-  gap: 40px clamp(28px, 6vw, 88px);
+  gap: 40px clamp(32px, 5vw, 72px);
   align-items: start;
 }
+.seat-grid > * { min-width: 0; }
 .seat-title {
   margin: 0;
   font: 400 clamp(3rem, 5.2vw, 5.4rem) / 0.9 var(--f-broken);
@@ -1184,12 +1185,20 @@ button { font: inherit; color: inherit; }
   max-width: 40ch;
 }
 
-.cmd-stack { display: grid; gap: 10px; }
+.cmd-stack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+  max-width: 100%;
+}
 .cmd-line {
   display: flex;
   align-items: center;
   gap: 12px;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
   min-height: 46px;
   padding: 0 14px;
   border: 1px solid var(--line);
@@ -1205,6 +1214,7 @@ button { font: inherit; color: inherit; }
 }
 .cmd-line code {
   flex: 1;
+  min-width: 0;
   font: 400 11.5px/1.2 var(--f-mono);
   overflow: hidden;
   text-overflow: ellipsis;
@@ -1221,14 +1231,16 @@ button { font: inherit; color: inherit; }
 /* Inverted-hover ruled portal directory */
 .directory {
   border-top: 1px solid var(--line);
+  min-width: 0;
 }
 .dir-row {
   display: grid;
-  grid-template-columns: 155px 1fr auto;
+  grid-template-columns: 138px minmax(0, 1fr) auto;
   gap: 14px;
   align-items: center;
   min-height: 52px;
-  padding: 10px 4px;
+  min-width: 0;
+  padding: 10px 8px;
   border-bottom: 1px solid var(--line);
   font: 400 14px/1.4 var(--f-sans);
   transition: background-color 0.14s linear, color 0.14s linear, padding 0.22s var(--ease);
@@ -1254,7 +1266,7 @@ button { font: inherit; color: inherit; }
   flex-shrink: 0;
   display: block;
 }
-.dir-desc { color: var(--ink-dim); font-size: 13.5px; }
+.dir-desc { color: var(--ink-dim); font-size: 13.5px; min-width: 0; }
 .dir-go {
   font: 400 11px/1 var(--f-mono);
   text-decoration: underline;
