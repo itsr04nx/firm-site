@@ -1239,7 +1239,21 @@ button { font: inherit; color: inherit; }
   padding-inline: 16px;
   outline: none;
 }
-.dir-name { font-weight: 600; color: var(--ink); }
+.dir-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.dir-logo {
+  width: 20px;
+  height: 20px;
+  border-radius: 5px;
+  object-fit: contain;
+  flex-shrink: 0;
+  display: block;
+}
 .dir-desc { color: var(--ink-dim); font-size: 13.5px; }
 .dir-go {
   font: 400 11px/1 var(--f-mono);
