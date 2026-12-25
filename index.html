@@ -1,0 +1,692 @@
+<!doctype html>
+<html lang="en" data-edition="obsidian">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rohan.run.place — Quiet Systems &amp; Autonomous Operations</title>
+  <meta name="description" content="A self-hosted engineering studio running multi-agent operations, a unified AI Gateway, zero-trust identity, and a three-node Oracle Cloud mesh.">
+  <meta property="og:title" content="rohan.run.place — Quiet Systems &amp; Autonomous Operations">
+  <meta property="og:description" content="Built across a1, micro-1, and micro-2. Autonomous agents, unified AI routing, zero-trust SSO, and QuietOps reliability.">
+  <meta property="og:image" content="https://firm.rohan.run.place/icon-512.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=20261225">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png?v=20261225">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16.png?v=20261225">
+  <link rel="shortcut icon" href="./favicon.ico?v=20261225">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=20261225">
+  <link rel="manifest" href="./site.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&family=Grenze+Gotisch:wght@400;500;600&family=Martian+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=20261225c">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+
+  <!-- ========================================================================
+       FLOATING GLASSMORPHIC TOP BAR
+       ======================================================================== -->
+  <header class="top" id="topBar">
+    <a class="top-logo" href="#top" aria-label="rohan.run.place home">
+      <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <polygon points="8,2 24,2 30,8 30,24 24,30 8,30 2,24 2,8" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M10 22V10h7.5a3.5 3.5 0 0 1 0 7H10m7 0 5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/>
+        <circle class="signal-dot" cx="23.5" cy="9.5" r="2.2"/>
+      </svg>
+      <span>rohan.run.place</span>
+    </a>
+
+    <nav class="top-nav" aria-label="Primary">
+      <a href="#practice">Practice</a>
+      <a href="#pillars">Pillars</a>
+      <a href="#topology">Cluster</a>
+      <a href="#seat">Directory</a>
+      <a href="#colophon">Colophon</a>
+    </nav>
+
+    <div class="top-right">
+      <div class="edition-swatches" role="group" aria-label="Color edition">
+        <button class="swatch-btn" data-ed="obsidian" aria-pressed="true" title="Obsidian / Firm Core"></button>
+        <button class="swatch-btn" data-ed="forest" aria-pressed="false" title="Forest / Infrastructure"></button>
+        <button class="swatch-btn" data-ed="slate" aria-pressed="false" title="Slate / AI Gateway"></button>
+        <button class="swatch-btn" data-ed="midnight" aria-pressed="false" title="Midnight / Agent Mesh"></button>
+      </div>
+      <a class="live-pill" href="https://status.rohan.run.place" target="_blank" rel="noopener" id="livePill" title="Open Uptime Kuma">
+        <span class="pulse-dot" id="liveDot"></span>
+        <span id="liveText">Mesh Online</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         1. STICKY FULL-BLEED ENGRAVED HERO WITH RETICLE CALLOUTS
+         ====================================================================== -->
+    <section class="room" id="heroSection" aria-label="Studio overview">
+      <div class="room-stage" id="roomStage">
+        <div class="hero-art-wrap" id="heroArtWrap">
+          <canvas
+            id="heroCanvas"
+            class="hero-art"
+            aria-label="Interactive copperplate engraving of a three-pillar autonomous operations observatory"
+          ></canvas>
+        </div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+
+        <!-- SVG Leader Lines connecting hotspots to reticle box -->
+        <svg class="room-svg" id="roomSvg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+          <polyline class="room-leader" id="leaderLine" points=""/>
+          <circle class="room-dot-node active" id="leaderDot" cx="-50" cy="-50" r="4"/>
+        </svg>
+
+        <!-- Dynamic Architectural Corner-Bracket Reticle Box -->
+        <div class="room-box" id="roomBox" aria-hidden="true">
+          <span class="room-tag" id="roomTag">01 / GATEWAY</span>
+          <span class="room-readout" id="roomReadout">micro-1 · :4000</span>
+        </div>
+
+        <!-- Interactive Hotspot Pins on the Engraving -->
+        <div class="hotspot-layer" id="hotspotLayer" aria-label="Interactive architecture callouts">
+          <button class="hotspot-btn active" style="left:66%;top:32%;" data-spot="gateway" aria-label="Inspect Firm AI Gateway">01</button>
+          <button class="hotspot-btn" style="left:75%;top:50%;" data-spot="cluster" aria-label="Inspect Three-Node Cluster">02</button>
+          <button class="hotspot-btn" style="left:60%;top:62%;" data-spot="agents" aria-label="Inspect Paperclip Agent Mesh">03</button>
+          <button class="hotspot-btn" style="left:84%;top:36%;" data-spot="sso" aria-label="Inspect Zero-Trust SSO">04</button>
+          <button class="hotspot-btn" style="left:72%;top:72%;" data-spot="quietops" aria-label="Inspect QuietOps Vault">05</button>
+        </div>
+
+        <!-- Glassmorphic Editorial Margin Note (updates on hotspot hover/click) -->
+        <aside class="room-note" id="roomNote" aria-live="polite">
+          <div class="room-note-meta">
+            <span id="noteCode">SPEC · 01</span>
+            <span id="noteHost">100.100.224.19:4000</span>
+          </div>
+          <h3 class="room-note-title" id="noteTitle">Firm AI Gateway</h3>
+          <p class="room-note-desc" id="noteDesc">OpenAI-compatible router with automatic free-tier failover, native web search MCP, and the Google Antigravity bridge for Hydrogen and Helium models.</p>
+        </aside>
+      </div>
+
+      <!-- Foreground Editorial Typography -->
+      <div class="cover-copy">
+        <div class="cover-inner">
+          <p class="cover-kicker k-in d1">
+            <span class="rule-tick"></span>
+            <span>Autonomous Engineering Studio · Est. 2026</span>
+          </p>
+
+          <h1 class="cover-title k-in d2">
+            Quiet systems.<br>
+            <span class="word-accent">Unstoppable</span> craft.
+          </h1>
+
+          <p class="cover-lead k-in d3">
+            <strong>rohan.run.place</strong> is a self-hosted firm built on three Oracle Cloud nodes, a single identity ledger, a unified AI Gateway, and a disciplined team of humans and autonomous agents working in concert.
+          </p>
+
+          <div class="cover-actions k-in d4">
+            <a class="l-plaque" href="#pillars">Explore the firm</a>
+            <a class="l-plaque l-plaque--ghost" href="#seat">Enter directory</a>
+          </div>
+
+          <div class="hero-index-hint k-in d4" aria-label="Quick inspect hotspots">
+            <button class="hint-chip active" data-spot="gateway">01 · Gateway</button>
+            <button class="hint-chip" data-spot="cluster">02 · Cluster</button>
+            <button class="hint-chip" data-spot="agents">03 · Agents</button>
+            <button class="hint-chip" data-spot="sso">04 · Zero-Trust</button>
+            <button class="hint-chip" data-spot="quietops">05 · QuietOps</button>
+          </div>
+
+          <div class="hero-stats k-in d4">
+            <div>
+              <div class="hero-stat-num" id="statNodes" data-target="3">3</div>
+              <div class="hero-stat-label">Mesh Nodes</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" id="statContainers" data-target="16">16</div>
+              <div class="hero-stat-label">Active Containers</div>
+            </div>
+            <div>
+              <div class="hero-stat-num" id="statModels" data-target="8">8</div>
+              <div class="hero-stat-label">Agy Models Live</div>
+            </div>
+            <div>
+              <div class="hero-stat-num">0444</div>
+              <div class="hero-stat-label">Frozen Vault Mode</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. KINETIC TYPOGRAPHY TICKER
+         ====================================================================== -->
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span class="ticker-item">Autonomous Operations <span class="sep">//</span> Firm AI Gateway <span class="sep">//</span> Paperclip Orchestration <span class="sep">//</span> Zero-Trust Identity <span class="sep">//</span> Three-Node OCI Mesh <span class="sep">//</span> QuietOps Reliability <span class="sep">//</span> Isolated Cloud Workspaces <span class="sep">//</span></span>
+        <span class="ticker-item">Autonomous Operations <span class="sep">//</span> Firm AI Gateway <span class="sep">//</span> Paperclip Orchestration <span class="sep">//</span> Zero-Trust Identity <span class="sep">//</span> Three-Node OCI Mesh <span class="sep">//</span> QuietOps Reliability <span class="sep">//</span> Isolated Cloud Workspaces <span class="sep">//</span></span>
+      </div>
+    </div>
+
+    <!-- ======================================================================
+         3. ASYMMETRIC SPLIT MANIFESTO ("01 / Practice")
+         ====================================================================== -->
+    <section class="section" id="practice" aria-labelledby="practiceTitle">
+      <div class="wrap split">
+        <aside class="split-aside reveal">
+          <div class="sec-num">01 / Practice</div>
+          <h2 class="sec-title" id="practiceTitle">Built to run without noise.</h2>
+          <p class="sec-caption">
+            Every layer of our firm — identity, mail, code, telemetry, AI routing, and recovery — is owned end-to-end and wired for calm autonomy.
+          </p>
+        </aside>
+
+        <div class="reveal">
+          <p class="manifesto-lead">
+            Most software firms rent a dozen disconnected dashboards and hope they stay in sync. We operate one <em>sovereign stack</em> where people and AI agents share the same directory, the same mail threads, the same documentation API, and the same rules of change safety.
+          </p>
+
+          <div class="manifesto-grid">
+            <div class="manifesto-col">
+              <h3>Single Source of Truth</h3>
+              <p>LLDAP governs every human and agent account, SSH login, mailbox, and SSO group across Authelia, Docker-Mailserver, SnappyMail, and Selkies workspaces.</p>
+            </div>
+            <div class="manifesto-col">
+              <h3>Agents With Manners</h3>
+              <p>Specialized Paperclip agents collaborate over corporate email, read live internal docs before acting, respect hard escalation caps, and leave auditable trails.</p>
+            </div>
+            <div class="manifesto-col">
+              <h3>Zero-Key Search &amp; Routing</h3>
+              <p>The Firm AI Gateway pools free-tier providers, direct self-hosted bridges, and Parallel Search MCP behind one OpenAI-compatible contract with automatic failover.</p>
+            </div>
+            <div class="manifesto-col">
+              <h3>Immutable Recovery</h3>
+              <p>Atomic zstd backups with SHA-256 verification rotate hourly and daily, then sync as read-only <code>0444</code> frozen archives to a separate host on the mesh.</p>
+            </div>
+          </div>
+
+          <div class="ledger" aria-label="Operating facts">
+            <div class="ledger-row">
+              <span class="ledger-k">Domain</span>
+              <span class="ledger-v"><code>rohan.run.place</code> · Wildcard Let's Encrypt TLS + optional client mTLS</span>
+              <span class="ledger-tag">HTTPS / H2</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Fabric</span>
+              <span class="ledger-v">OCI private VCN <code>10.0.0.0/24</code> overlaid with encrypted Tailscale mesh</span>
+              <span class="ledger-tag">100.64.0.0/10</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Knowledge</span>
+              <span class="ledger-v">Internal Docs API serving 350+ runbooks, incident RCAs, and architecture specs</span>
+              <span class="ledger-tag">/api/docs</span>
+            </div>
+            <div class="ledger-row">
+              <span class="ledger-k">Discipline</span>
+              <span class="ledger-v">Project QuietOps: alert deduplication, capped escalations, bounded logs</span>
+              <span class="ledger-tag">QUIETOPS-2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SIGNATURE ASYMMETRIC BENTO GRID ("02 / Six Pillars")
+         ====================================================================== -->
+    <section class="section section--raised" id="pillars" aria-labelledby="pillarsTitle">
+      <div class="wrap">
+        <div class="bento-head reveal">
+          <div>
+            <div class="sec-num">02 / Architecture &amp; Capabilities</div>
+            <h2 class="sec-title" id="pillarsTitle">Six pillars of the firm.</h2>
+          </div>
+          <p class="sec-caption" style="margin:0;">
+            Modular systems carved into a unified chassis. Hover any plate to inspect; switch model tiers live inside the Gateway card.
+          </p>
+        </div>
+
+        <div class="bento">
+          <!-- CARD 1: 7-col HERO CARD — FIRM AI GATEWAY -->
+          <article class="b-card span-7 reveal" id="cardGateway">
+            <div>
+              <div class="b-meta">
+                <span>Pillar 01 · Routing &amp; Inference</span>
+                <span class="accent">micro-1 :4000</span>
+              </div>
+              <h3 class="b-title">Firm AI Gateway</h3>
+              <p class="b-desc">
+                One OpenAI-compatible gateway serving every agent, editor, and workflow. Automatic free-tier failover, per-caller audit logging, native keyless <code>web_search</code> &amp; <code>web_fetch</code> MCP, and our freshly bridged <strong>Google Antigravity (<code>agy</code>)</strong> fleet running on <code>a1</code>.
+              </p>
+
+              <div class="tier-tabs" role="tablist" aria-label="AI Gateway model tiers">
+                <button class="tier-tab active" role="tab" data-tier="agy" aria-selected="true">firm/agy</button>
+                <button class="tier-tab" role="tab" data-tier="auto" aria-selected="false">firm/auto</button>
+                <button class="tier-tab" role="tab" data-tier="reasoning" aria-selected="false">firm/reasoning</button>
+                <button class="tier-tab" role="tab" data-tier="vision" aria-selected="false">firm/vision</button>
+                <button class="tier-tab" role="tab" data-tier="coding" aria-selected="false">firm/coding</button>
+              </div>
+
+              <div class="tier-panel" id="tierPanel">
+                <div class="tier-panel-head">
+                  <span id="tierLabel">Google Antigravity Bridge (a1 → micro-1)</span>
+                  <span id="tierCount" style="color:var(--signal);">8 models</span>
+                </div>
+                <div class="tier-models" id="tierModels">
+                  <span class="model-chip sig">gemini-4-hydrogen-low</span>
+                  <span class="model-chip sig">gemini-4-hydrogen-medium</span>
+                  <span class="model-chip sig">gemini-4-hydrogen-high</span>
+                  <span class="model-chip sig">gemini-4-hydrogen-xhigh</span>
+                  <span class="model-chip">gemini-helium-low</span>
+                  <span class="model-chip">gemini-helium-medium</span>
+                  <span class="model-chip">gemini-helium-high</span>
+                  <span class="model-chip">gemini-helium-xhigh</span>
+                </div>
+              </div>
+            </div>
+            <div class="b-foot">
+              <span>https://ai.rohan.run.place/v1</span>
+              <a class="b-link" href="https://ai.rohan.run.place" target="_blank" rel="noopener">Open Gateway →</a>
+            </div>
+          </article>
+
+          <!-- CARD 2: 5-col — PAPERCLIP MULTI-AGENT WORKFORCE -->
+          <article class="b-card span-5 reveal">
+            <div>
+              <div class="b-meta">
+                <span>Pillar 02 · Workforce</span>
+                <span class="accent">Paperclip · a1</span>
+              </div>
+              <h3 class="b-title">Autonomous Crew</h3>
+              <p class="b-desc">
+                Human leadership and specialized AI agents operate inside the same org chart, sending threaded corporate mail via <code>firm-mail</code> and resolving incidents with scoped authority.
+              </p>
+
+              <div class="agent-list">
+                <div class="agent-row">
+                  <div>
+                    <div class="agent-name">Elizabeth Sinclair</div>
+                    <div class="agent-role">ceo@rohan.run.place</div>
+                  </div>
+                  <span class="agent-badge sig">CEO</span>
+                </div>
+                <div class="agent-row">
+                  <div>
+                    <div class="agent-name">Jennifer Walters</div>
+                    <div class="agent-role">hr@rohan.run.place</div>
+                  </div>
+                  <span class="agent-badge">HR</span>
+                </div>
+                <div class="agent-row">
+                  <div>
+                    <div class="agent-name">Michael O'Connor</div>
+                    <div class="agent-role">it@rohan.run.place</div>
+                  </div>
+                  <span class="agent-badge">IT Lead</span>
+                </div>
+                <div class="agent-row">
+                  <div>
+                    <div class="agent-name">IT Admin &amp; Operations Agents</div>
+                    <div class="agent-role">it-admin-agent@ · it-operations-agent@</div>
+                  </div>
+                  <span class="agent-badge sig">Live</span>
+                </div>
+                <div class="agent-row">
+                  <div>
+                    <div class="agent-name">Infra Maintenance &amp; Onboarding</div>
+                    <div class="agent-role">infra-maintenance-agent@ · user-onboarding-agent@</div>
+                  </div>
+                  <span class="agent-badge">Auto</span>
+                </div>
+              </div>
+            </div>
+            <div class="b-foot">
+              <span>paperclip.rohan.run.place</span>
+              <a class="b-link" href="https://paperclip.rohan.run.place" target="_blank" rel="noopener">Control Plane →</a>
+            </div>
+          </article>
+
+          <!-- CARD 3: 4-col — ZERO-TRUST IDENTITY & MAIL -->
+          <article class="b-card span-4 reveal">
+            <div>
+              <div class="b-meta">
+                <span>Pillar 03 · Trust</span>
+                <span>LLDAP + Authelia</span>
+              </div>
+              <h3 class="b-title">Identity &amp; Mail</h3>
+              <p class="b-desc">
+                One LLDAP directory drives Authelia 2FA, optional client mTLS, host SSSD logins, SnappyMail webmail, and Docker-Mailserver with strict unlisted-recipient rejection. Self-service password reset, zero shadow drift, and automated welcome provisioning.
+              </p>
+            </div>
+            <div class="b-foot">
+              <span>auth · user · mail</span>
+              <a class="b-link" href="https://auth.rohan.run.place" target="_blank" rel="noopener">Portal →</a>
+            </div>
+          </article>
+
+          <!-- CARD 4: 4-col — CLOUD WORKSPACES -->
+          <article class="b-card span-4 reveal">
+            <div>
+              <div class="b-meta">
+                <span>Pillar 04 · Desktops</span>
+                <span>Selkies + OpenCode</span>
+              </div>
+              <h3 class="b-title">Isolated Workspaces</h3>
+              <p class="b-desc">
+                Every team member gets a persistent, browser-delivered Linux desktop (<code>ff-*</code>) with automatic SSO identity, OpenCode web IDE, Playwright tooling, and AdGuard + Squid egress policy — accessible from anywhere inside <code>myapps</code>.
+              </p>
+            </div>
+            <div class="b-foot">
+              <span>browser · opencode</span>
+              <a class="b-link" href="https://myapps.rohan.run.place" target="_blank" rel="noopener">MyApps →</a>
+            </div>
+          </article>
+
+          <!-- CARD 5: 4-col — QUIETOPS & BACKUPS -->
+          <article class="b-card span-4 reveal">
+            <div>
+              <div class="b-meta">
+                <span>Pillar 05 · Reliability</span>
+                <span class="accent">QuietOps</span>
+              </div>
+              <h3 class="b-title">QuietOps &amp; Vault</h3>
+              <p class="b-desc">
+                Uptime Kuma and Netdata stream alerts to an authenticated ingest webhook that opens deduplicated tasks. Logs are capped across all three hosts. Backups compress atomically to <code>.zst</code> with SHA-256 sidecars and sync immutable (<code>0444</code>) to <code>micro-2</code>.
+              </p>
+            </div>
+            <div class="b-foot">
+              <span>status · jobs · incidents</span>
+              <a class="b-link" href="https://status.rohan.run.place" target="_blank" rel="noopener">Live Status →</a>
+            </div>
+          </article>
+
+          <!-- CARD 6: 12-col — INTERNAL CONTROL PLANE STRIP -->
+          <article class="b-card span-12 reveal">
+            <div class="b-meta">
+              <span>Pillar 06 · Custom Web Applications</span>
+              <span class="accent">In-House Code · Zero Vendor Bloat</span>
+            </div>
+            <h3 class="b-title">Our bespoke operating tools.</h3>
+            <p class="b-desc">
+              Hand-built web interfaces running on pinned internal ports behind Authelia SSO, unified by our <strong>RunUI</strong> design system.
+            </p>
+            <div class="ctrl-grid">
+              <a class="ctrl-tile" href="https://repo.rohan.run.place" target="_blank" rel="noopener">
+                <div class="ctrl-tile-id">repo.rohan.run.place</div>
+                <div class="ctrl-tile-name">Repo Explorer</div>
+                <div class="ctrl-tile-sub">GitHub-style code browser, commit history, blame, and Actions workflow monitor.</div>
+              </a>
+              <a class="ctrl-tile" href="https://db.rohan.run.place" target="_blank" rel="noopener">
+                <div class="ctrl-tile-id">db.rohan.run.place</div>
+                <div class="ctrl-tile-name">Firm DB Explorer</div>
+                <div class="ctrl-tile-sub">Cluster-wide SQLite, Postgres, Redis &amp; BoltDB inspector with audited SQL console.</div>
+              </a>
+              <a class="ctrl-tile" href="https://incidents.rohan.run.place" target="_blank" rel="noopener">
+                <div class="ctrl-tile-id">incidents.rohan.run.place</div>
+                <div class="ctrl-tile-name">Incident Viewer</div>
+                <div class="ctrl-tile-sub">Timeline, root-cause records, and escalation caps across the three-node mesh.</div>
+              </a>
+              <a class="ctrl-tile" href="https://ui.rohan.run.place" target="_blank" rel="noopener">
+                <div class="ctrl-tile-id">ui.rohan.run.place</div>
+                <div class="ctrl-tile-name">RunUI Design System</div>
+                <div class="ctrl-tile-sub">Shared tokens, light &amp; matte-black themes, icons, and component gallery.</div>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. INTERACTIVE THREE-NODE CLUSTER TOPOLOGY ("03 / The Iron & The Mesh")
+         ====================================================================== -->
+    <section class="section" id="topology" aria-labelledby="topoTitle">
+      <div class="wrap">
+        <div class="reveal">
+          <div class="sec-num">03 / Infrastructure Topology</div>
+          <h2 class="sec-title" id="topoTitle">Three nodes, one mesh.</h2>
+          <p class="sec-caption" style="max-width:52ch;">
+            Lean Oracle Cloud compute woven together by an OCI private subnet (<code>10.0.0.0/24</code>) and encrypted Tailscale links (<code>100.64.0.0/10</code>). Click any node to open its dossier.
+          </p>
+        </div>
+
+        <div class="topo-wrap reveal">
+          <div class="topo-canvas" aria-label="Interactive cluster diagram">
+            <svg class="topo-svg" viewBox="0 0 760 360" fill="none">
+              <!-- Mesh Links -->
+              <line class="topo-link" x1="220" y1="180" x2="495" y2="92"/>
+              <line class="topo-link" x1="220" y1="180" x2="495" y2="268"/>
+              <line class="topo-link" x1="590" y1="140" x2="590" y2="220"/>
+
+              <!-- Link Labels -->
+              <text x="348" y="114" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10" text-anchor="middle">TAILSCALE + VCN</text>
+              <text x="348" y="252" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10" text-anchor="middle">FROZEN SYNC (0444)</text>
+              <text x="646" y="184" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="9" text-anchor="middle">10.0.0.0/24</text>
+
+              <!-- NODE A1 -->
+              <g class="topo-node active" data-node="a1" role="button" tabindex="0" aria-label="Inspect node a1">
+                <rect class="node-box" x="40" y="108" width="210" height="144" rx="2"/>
+                <rect x="40" y="108" width="210" height="4" fill="var(--signal)"/>
+                <text x="58" y="138" fill="var(--signal)" font-family="Martian Mono, monospace" font-size="10" letter-spacing="1.2">PRIMARY CONTROL</text>
+                <text x="58" y="176" fill="var(--ink)" font-family="Grenze Gotisch, serif" font-size="38">a1</text>
+                <text x="58" y="200" fill="var(--ink-dim)" font-family="Martian Mono, monospace" font-size="11">aarch64 · 2 vCPU · 11 GiB</text>
+                <text x="58" y="220" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10">100.72.142.64 · 96 GB</text>
+                <circle cx="228" cy="134" r="4" fill="var(--signal)"/>
+              </g>
+
+              <!-- NODE MICRO-1 -->
+              <g class="topo-node" data-node="micro-1" role="button" tabindex="0" aria-label="Inspect node micro-1">
+                <rect class="node-box" x="480" y="24" width="240" height="122" rx="2"/>
+                <text x="498" y="52" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10" letter-spacing="1.2">AI ROUTER &amp; SINK</text>
+                <text x="498" y="88" fill="var(--ink)" font-family="Grenze Gotisch, serif" font-size="34">micro-1</text>
+                <text x="498" y="112" fill="var(--ink-dim)" font-family="Martian Mono, monospace" font-size="10.5">x86_64 · 2 vCPU · 951 MiB</text>
+                <text x="498" y="130" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10">100.100.224.19 · 48 GB</text>
+              </g>
+
+              <!-- NODE MICRO-2 -->
+              <g class="topo-node" data-node="micro-2" role="button" tabindex="0" aria-label="Inspect node micro-2">
+                <rect class="node-box" x="480" y="214" width="240" height="122" rx="2"/>
+                <text x="498" y="242" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10" letter-spacing="1.2">VAULT &amp; MEDIA</text>
+                <text x="498" y="278" fill="var(--ink)" font-family="Grenze Gotisch, serif" font-size="34">micro-2</text>
+                <text x="498" y="302" fill="var(--ink-dim)" font-family="Martian Mono, monospace" font-size="10.5">x86_64 · 2 vCPU · 951 MiB</text>
+                <text x="498" y="320" fill="var(--ink-muted)" font-family="Martian Mono, monospace" font-size="10">100.107.161.3 · 48 GB</text>
+              </g>
+            </svg>
+          </div>
+
+          <aside class="topo-dossier" id="topoDossier" aria-live="polite">
+            <div>
+              <div class="node-tabs" role="tablist" aria-label="Select cluster node">
+                <button class="tier-tab active" data-node-btn="a1">a1</button>
+                <button class="tier-tab" data-node-btn="micro-1">micro-1</button>
+                <button class="tier-tab" data-node-btn="micro-2">micro-2</button>
+              </div>
+              <div class="dossier-label" id="nodeRole">Primary Control Plane</div>
+              <h3 class="dossier-name" id="nodeName">a1 (a1-agent)</h3>
+              <div class="dossier-arch" id="nodeArch">aarch64 Neoverse-N1 · 2 vCPU · 11 GiB RAM · 96 GB</div>
+              <div class="dossier-specs" id="nodeSpecs">
+                <div class="dossier-row"><span>Tailscale IP</span><span>100.72.142.64</span></div>
+                <div class="dossier-row"><span>OCI Private</span><span>10.0.0.105 (enp0s6)</span></div>
+                <div class="dossier-row"><span>Journald Cap</span><span>512 MiB / 30 days</span></div>
+                <div class="dossier-row"><span>Log Limits</span><span>10m × 3 + hourly trim</span></div>
+              </div>
+            </div>
+            <div>
+              <div class="dossier-label" style="margin-bottom:10px;color:var(--ink-muted);">Active Workloads</div>
+              <div class="dossier-workloads" id="nodeWorkloads">
+                <span class="model-chip sig">authelia-nginx</span>
+                <span class="model-chip">authelia + lldap</span>
+                <span class="model-chip sig">paperclip</span>
+                <span class="model-chip">docker-mailserver</span>
+                <span class="model-chip">browser-gateway</span>
+                <span class="model-chip">uptime-kuma</span>
+                <span class="model-chip">netdata</span>
+                <span class="model-chip">agy-openai-bridge</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. "TAKE A SEAT" — DIRECTORY & COPYABLE CLI (ryoku #install inspired)
+         ====================================================================== -->
+    <section class="section section--raised" id="seat" aria-labelledby="seatTitle">
+      <div class="wrap seat-grid">
+        <div class="reveal">
+          <div class="sec-num">04 / Access &amp; Endpoints</div>
+          <h2 class="seat-title" id="seatTitle">Take a seat.</h2>
+          <p class="seat-lead">
+            Every surface in the firm lives under <code>*.rohan.run.place</code>. Probe the gateway, search the web with zero keys, or send corporate mail from any terminal on the mesh.
+          </p>
+
+          <div class="cmd-stack" aria-label="Copyable commands">
+            <button class="cmd-line" data-copy="curl -fsS https://ai.rohan.run.place/health">
+              <code>curl -fsS https://ai.rohan.run.place/health</code>
+              <span class="cmd-copy">Copy</span>
+            </button>
+            <button class="cmd-line" data-copy="firm-search &quot;rohan homelab architecture&quot; --count 5">
+              <code>firm-search "rohan homelab architecture" --count 5</code>
+              <span class="cmd-copy">Copy</span>
+            </button>
+            <button class="cmd-line" data-copy="opencode run --model google-agy-acp/gemini-4-hydrogen-low &quot;status&quot;">
+              <code>opencode run --model google-agy-acp/gemini-4-hydrogen-low "status"</code>
+              <span class="cmd-copy">Copy</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="directory reveal" aria-label="Firm service directory">
+          <a class="dir-row" href="https://auth.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">auth</span>
+            <span class="dir-desc">Authelia SSO portal, 2FA, OIDC &amp; app launcher</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://ai.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">ai</span>
+            <span class="dir-desc">Firm AI Gateway, free-tier failover &amp; Agy bridge</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://paperclip.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">paperclip</span>
+            <span class="dir-desc">Autonomous multi-agent orchestrator &amp; tasks</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://status.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">status</span>
+            <span class="dir-desc">Live uptime monitors &amp; QuietOps health feed</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://myapps.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">myapps</span>
+            <span class="dir-desc">Isolated browser desktops &amp; docs hub</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://mail.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">mail</span>
+            <span class="dir-desc">SnappyMail corporate webmail (LLDAP backed)</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://repo.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">repo</span>
+            <span class="dir-desc">Git browser, sync history &amp; workflow actions</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://db.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">db</span>
+            <span class="dir-desc">Audited DBA control plane across cluster DBs</span>
+            <span class="dir-go">Open →</span>
+          </a>
+          <a class="dir-row" href="https://ui.rohan.run.place" target="_blank" rel="noopener">
+            <span class="dir-name">ui</span>
+            <span class="dir-desc">RunUI design tokens, icons &amp; component kit</span>
+            <span class="dir-go">Open →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. PANORAMIC ENGRAVED FRIEZE WITH OIL-PAINTING HOVER LENS (.lens)
+         ====================================================================== -->
+    <section class="frieze-section" aria-label="Interactive engraved frieze">
+      <div class="wrap frieze-caption">
+        <span>Plate IV · Allegory of Quiet Systems</span>
+        <span>Glide cursor across plate to inspect oil study</span>
+      </div>
+      <div class="lens" id="friezeLens">
+        <canvas id="friezeEngravedCanvas" class="lens-base" aria-label="Panoramic copperplate engraving of lighthouse, three monolith towers, armillary sphere, and stone aqueduct"></canvas>
+        <canvas id="friezeOilCanvas" class="lens-oil" aria-hidden="true"></canvas>
+        <span class="lens-box" aria-hidden="true"></span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       EDITORIAL FOOTER / COLOPHON
+       ======================================================================== -->
+  <footer class="foot" id="colophon">
+    <div class="wrap">
+      <div class="foot-in">
+        <div>
+          <p class="foot-motto">For the sake of quiet power and craft.</p>
+          <p class="foot-makers">
+            Built and operated by Rohan and the autonomous crew at
+            <a href="https://auth.rohan.run.place" target="_blank" rel="noopener">rohan.run.place</a>.
+            Unified by LLDAP, routed through the Firm AI Gateway, and watched over by QuietOps.
+          </p>
+        </div>
+
+        <nav class="foot-nav" aria-label="Footer directory">
+          <div>
+            <h4 class="foot-group">Identity</h4>
+            <ul>
+              <li><a href="https://auth.rohan.run.place" target="_blank" rel="noopener">Authelia Portal</a></li>
+              <li><a href="https://user.rohan.run.place" target="_blank" rel="noopener">LLDAP Directory</a></li>
+              <li><a href="https://mail.rohan.run.place" target="_blank" rel="noopener">Webmail</a></li>
+              <li><a href="https://myapps.rohan.run.place" target="_blank" rel="noopener">MyApps Hub</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="foot-group">Intelligence</h4>
+            <ul>
+              <li><a href="https://ai.rohan.run.place" target="_blank" rel="noopener">AI Gateway</a></li>
+              <li><a href="https://paperclip.rohan.run.place" target="_blank" rel="noopener">Paperclip Agents</a></li>
+              <li><a href="https://myai.rohan.run.place" target="_blank" rel="noopener">MyAI Copilot</a></li>
+              <li><a href="https://opencode.rohan.run.place" target="_blank" rel="noopener">OpenCode Web</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="foot-group">Platform</h4>
+            <ul>
+              <li><a href="https://repo.rohan.run.place" target="_blank" rel="noopener">Repo Explorer</a></li>
+              <li><a href="https://db.rohan.run.place" target="_blank" rel="noopener">DB Explorer</a></li>
+              <li><a href="https://ui.rohan.run.place" target="_blank" rel="noopener">RunUI System</a></li>
+              <li><a href="https://jobs.rohan.run.place" target="_blank" rel="noopener">Scheduled Jobs</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="foot-group">Watch</h4>
+            <ul>
+              <li><a href="https://status.rohan.run.place" target="_blank" rel="noopener">Uptime Kuma</a></li>
+              <li><a href="https://incidents.rohan.run.place" target="_blank" rel="noopener">Incidents</a></li>
+              <li><a href="https://metrics.rohan.run.place" target="_blank" rel="noopener">Netdata</a></li>
+              <li><a href="https://portainer.rohan.run.place" target="_blank" rel="noopener">Portainer</a></li>
+            </ul>
+          </div>
+        </nav>
+      </div>
+
+      <div class="foot-end">
+        <span>© 2026 rohan.run.place · All systems sovereign</span>
+        <span>Type: Grenze Gotisch · Geologica · Martian Mono</span>
+        <span>Plates engraved &amp; painted live in your browser · /api/status</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./engraving.js?v=20261225c" defer></script>
+  <script src="./app.js?v=20261225c" defer></script>
+</body>
+</html>
