@@ -1,0 +1,23 @@
+# rohan.run.place
+
+> Quiet systems. Unstoppable craft.
+
+`rohan.run.place` is a self-hosted autonomous engineering studio operated across a three-node Oracle Cloud mesh (`a1`, `micro-1`, and `micro-2`) connected over an encrypted Tailscale fabric (`100.64.0.0/10`).
+
+## Primary URLs
+- Main website: https://firm.rohan.run.place/ (apex https://rohan.run.place/ redirects here via HTTP 301)
+- Uptime & health status: https://status.rohan.run.place/
+- Firm AI Gateway: https://ai.rohan.run.place/
+- RunUI Design System: https://ui.rohan.run.place/
+
+## Core Pillars
+- **Firm AI Gateway** (`micro-1:4000`): OpenAI-compatible multi-provider LLM router with automatic free-tier failover, native keyless web search/fetch MCP, audit logging, and a bridged Google Antigravity (`agy`) fleet (Gemini Hydrogen & Helium models across `firm/agy`, `firm/auto`, `firm/reasoning`, and `firm/vision`).
+- **Paperclip Autonomous Crew** (`a1`): Human leadership and specialized AI agents (CEO, HR, IT Lead, IT Admin, IT Operations, Infra Maintenance, User Onboarding) collaborating over unified `@rohan.run.place` corporate email (`firm-mail`).
+- **Zero-Trust Identity & Mail**: LLDAP single source of truth backing Authelia 2FA, optional client mTLS, Docker-Mailserver, SnappyMail webmail, and automated onboarding.
+- **Isolated Cloud Workspaces**: Persistent browser-delivered Selkies Linux desktops with OpenCode IDE, Playwright tooling, and AdGuard/Squid egress policy.
+- **QuietOps & Frozen Vault**: Deduplicated Uptime Kuma + Netdata alert ingest with capped escalations, bounded logs across all hosts, and atomic `.zst` backups with SHA-256 sidecars synced read-only (`0444`) to `micro-2`.
+- **Custom Control Plane**: In-house web apps including Repo Explorer, Firm DB Explorer, Incident Viewer, Scheduled Jobs, and the RunUI design system.
+
+## Contact
+- Website: https://firm.rohan.run.place/
+- Security: https://firm.rohan.run.place/.well-known/security.txt

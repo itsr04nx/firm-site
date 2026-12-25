@@ -18,6 +18,8 @@ CACHE_TTL = 25.0
 mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("font/woff2", ".woff2")
 mimetypes.add_type("application/manifest+json", ".webmanifest")
+mimetypes.add_type("application/xml", ".xml")
+mimetypes.add_type("text/plain; charset=utf-8", ".txt")
 
 
 def _probe_json(url: str, timeout: float = 1.8):
@@ -78,12 +80,22 @@ class FirmSiteHandler(SimpleHTTPRequestHandler):
         pass
 
     def end_headers(self):
+        host = (self.headers.get("Host") or "").split(":")[0].lower()
+        path = self.path.split("?", 1)[0]
         self.send_header("X-Content-Type-Options", "nosniff")
         self.send_header("Referrer-Policy", "strict-origin-when-cross-origin")
-        if self.path.startswith("/assets/"):
+        if path in ("/", "/index.html"):
+            self.send_header("Link", '<https://firm.rohan.run.place/>; rel="canonical"')
+        if host == "studio.rohan.run.place":
+            self.send_header("X-Robots-Tag", "noindex, follow")
+        elif not path.startswith("/api/") and path != "/health":
+            self.send_header("X-Robots-Tag", "index, follow, max-image-preview:large, max-snippet:-1")
+        if path.startswith("/assets/") or path.startswith("/og-image") or path.endswith((".png", ".ico", ".svg", ".webp")):
             self.send_header("Cache-Control", "public, max-age=86400")
-        elif self.path.startswith("/api/"):
+        elif path.startswith("/api/"):
             self.send_header("Cache-Control", "no-store")
+        elif path in ("/robots.txt", "/sitemap.xml", "/llms.txt"):
+            self.send_header("Cache-Control", "public, max-age=3600")
         else:
             self.send_header("Cache-Control", "public, max-age=120")
         super().end_headers()
@@ -106,7 +118,7 @@ class FirmSiteHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             self.wfile.write(body)
             return
-        if path in ("/server.py",) or "/." in path:
+        if path in ("/server.py",) or ("/." in path and path != "/.well-known/security.txt"):
             self.send_error(403, "Forbidden")
             return
         return super().do_GET()

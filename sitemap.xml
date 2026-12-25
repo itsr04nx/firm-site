@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://firm.rohan.run.place/</loc>
+    <lastmod>2026-12-25</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://firm.rohan.run.place/og-image.png</image:loc>
+      <image:title>rohan.run.place — Quiet Systems &amp; Autonomous Operations</image:title>
+      <image:caption>Sovereign three-node Oracle Cloud mesh, Firm AI Gateway, Paperclip multi-agent crew, zero-trust SSO, and QuietOps reliability.</image:caption>
+    </image:image>
+  </url>
+</urlset>
